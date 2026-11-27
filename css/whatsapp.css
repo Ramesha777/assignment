@@ -1,0 +1,87 @@
+.wa-chat {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.wa-panel {
+  width: min(260px, calc(100vw - 44px));
+  background: var(--paper, #fcfbf8);
+  border: 1px solid var(--line, #e4ddd0);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(21, 42, 69, 0.18);
+  padding: 14px;
+}
+
+.wa-panel[hidden] { display: none; }
+
+.wa-panel-title {
+  font-family: var(--serif, Georgia, serif);
+  color: var(--ink, #152a45);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.wa-panel-note {
+  color: var(--muted, #5c6778);
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+
+.wa-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink, #152a45);
+  background: #fff;
+  border: 1px solid var(--line, #e4ddd0);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.wa-panel a span {
+  color: #128c7e;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.wa-panel a:hover {
+  border-color: #25d366;
+  background: #f3fbf6;
+}
+
+.wa-launcher {
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(18, 140, 126, 0.35);
+}
+
+.wa-launcher svg { width: 32px; height: 32px; display: block; }
+
+.wa-launcher:hover { background: #1ebe5d; }
+
+.wa-launcher[aria-expanded="true"] { background: var(--ink, #152a45); }
+
+body.chat-open .wa-chat { bottom: 92px; }
+
+@media (max-width: 720px) {
+  .wa-chat { right: 14px; bottom: 14px; }
+  .wa-launcher { width: 54px; height: 54px; }
+  body.chat-open .wa-chat { bottom: 84px; }
+}

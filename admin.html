@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - EDU Mate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23152a45' width='64' height='64' rx='8'/%3E%3Ctext x='32' y='42' font-size='22' font-family='Georgia' font-weight='700' fill='%23c9a227' text-anchor='middle'%3EEM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="portal-top">
+    <div class="portal-top-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="portalNav">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="portal-brand">EDU Mate Admin</div>
+    </div>
+    <div class="portal-user">
+      <img id="avatar" alt="">
+      <span id="who"></span>
+      <div class="notify-wrap">
+        <button type="button" class="notify-bell" id="notifyBell" aria-label="Notifications">
+          <span aria-hidden="true">🔔</span>
+          <span class="nav-badge" id="notifyBadge" hidden></span>
+        </button>
+        <div class="notify-panel hidden" id="notifyPanel">
+          <h4>Notifications</h4>
+          <div id="notifyList"></div>
+        </div>
+      </div>
+      <a class="btn ghost" href="index.html">Website</a>
+      <button class="btn ghost" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+  <div class="layout">
+    <nav class="side" id="portalNav">
+      <button type="button" data-tab="dashboard" class="active"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Dashboard</span></span></button>
+      <button type="button" data-tab="users" hidden><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="2.6"></circle><circle cx="16.2" cy="9" r="2.1"></circle><path d="M3.8 18.5a5.2 5.2 0 0 1 10.2 0"></path><path d="M14 18.2a4.2 4.2 0 0 1 6.4-1.6"></path></svg><span>Registered users</span></span></button>
+      <button type="button" data-tab="stats" hidden><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 19v-6"></path><path d="M12 19V8"></path><path d="M16 19v-4"></path></svg><span>Assignment figures</span></span></button>
+      <button type="button" data-tab="headings" hidden><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14"></path><path d="M5 12h9"></path><path d="M5 18h14"></path></svg><span>Expert headings</span></span></button>
+      <button type="button" data-tab="experts" hidden><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M6 19a6 6 0 0 1 12 0"></path></svg><span>Expert members</span></span></button>
+      <button type="button" data-tab="offers" hidden><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l8-8h7v7l-8 8-7-7z"></path><circle cx="16" cy="8" r="1.2"></circle></svg><span>Homepage offers</span></span></button>
+      <button type="button" data-tab="assignments"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M9 4V3h6v1"></path><path d="M9 10h6"></path><path d="M9 14h4"></path></svg><span>Student status</span></span></button>
+      <button type="button" data-tab="chat"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3V7a1 1 0 0 1 1-1z"></path></svg><span>Student chat</span></span><span class="nav-badge" id="chatBadge" hidden></span></button>
+      <button type="button" data-tab="ratings"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.2 4.6 5 .7-3.6 3.5.9 5.1L12 15.2 7.5 17.4l.9-5.1L4.8 8.8l5-.7L12 3.5z"></path></svg><span>Ratings</span></span></button>
+      <button type="button" data-tab="feedback"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H8l-3 3V6z"></path><path d="M8 10h8"></path><path d="M8 13h5"></path></svg><span>Feedback</span></span></button>
+      <button type="button" data-tab="payments"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg><span>Payment charges</span></span></button>
+      <button type="button" data-tab="turnitin"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v6h6"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg><span>Turnitin checks</span></span><span class="nav-badge" id="turnitinBadge" hidden></span></button>
+    </nav>
+    <main class="main">
+      <section class="panel active" id="dashboard">
+        <h1>Admin dashboard</h1>
+        <p class="sub">Live overview of assignments, money, reviews, and users.</p>
+        <div class="dash-grid" id="adminDashPrimary"></div>
+        <div class="dash-grid" id="adminDashSecondary"></div>
+        <div class="card" id="adminDashExtra">
+          <p class="muted">Loading dashboard…</p>
+        </div>
+      </section>
+
+      <section class="panel" id="users">
+        <h1>Registered users</h1>
+        <p class="sub">Super admin can assign roles: Student, Admin (day-to-day portal), or Super admin (CMS: users, experts, offers, and homepage figures).</p>
+        <div class="card"><div id="usersTable"></div></div>
+      </section>
+
+      <section class="panel" id="stats">
+        <h1>Assignment completed figures</h1>
+        <p class="sub">These numbers appear on the homepage “Our Global Impact” section.</p>
+        <div class="card">
+          <form id="statForm">
+            <input type="hidden" name="id">
+            <label>Country / title</label>
+            <input name="title" required placeholder="United States">
+            <label>Flag image URL</label>
+            <input name="flag" placeholder="https://flagcdn.com/w160/us.png">
+            <label>Count</label>
+            <input name="count" type="number" min="0" required>
+            <label>Caption</label>
+            <input name="caption" placeholder="Assignments Reviewed">
+            <label>Sort order</label>
+            <input name="order" type="number" value="1">
+            <div class="row">
+              <button class="btn" type="submit">Save figure</button>
+            </div>
+          </form>
+        </div>
+        <div class="card"><div id="statsTable"></div></div>
+      </section>
+
+      <section class="panel" id="headings">
+        <h1>Expert section headings</h1>
+        <p class="sub">Category titles on the Why Us page, e.g. “Computer Science & IT Specialists”.</p>
+        <div class="card">
+          <form id="headingForm">
+            <input type="hidden" name="id">
+            <label>Heading</label>
+            <input name="title" required>
+            <label>Sort order</label>
+            <input name="order" type="number" value="1">
+            <div class="row"><button class="btn" type="submit">Save heading</button></div>
+          </form>
+        </div>
+        <div class="card"><div id="headingsTable"></div></div>
+      </section>
+
+      <section class="panel" id="experts">
+        <h1>Expert members</h1>
+        <p class="sub">Tutors shown on Home and Why Us. Upload a portrait photo — it appears as the circular picture on the site.</p>
+        <div class="card">
+          <form id="expertForm">
+            <input type="hidden" name="id">
+            <label>Heading</label>
+            <select name="headingId" required></select>
+            <label>Name</label>
+            <input name="name" required>
+            <label>Qualification</label>
+            <input name="qualification">
+            <label>Location</label>
+            <input name="location" placeholder="Coventry, United Kingdom">
+            <label>School / campus</label>
+            <input name="school">
+            <label>Photo</label>
+            <div class="expert-photo-row">
+              <img id="expertPhotoPreview" class="expert-photo-preview" alt="Expert photo preview" hidden>
+              <div>
+                <input name="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <p class="muted">JPG, PNG, or WebP. Max 5 MB. Square portraits work best.</p>
+              </div>
+            </div>
+            <label>Or paste a photo URL</label>
+            <input name="photo" placeholder="https://…">
+            <label>Sort order</label>
+            <input name="order" type="number" value="1">
+            <div class="row">
+              <button class="btn" type="submit">Save expert</button>
+            </div>
+          </form>
+        </div>
+        <div class="card"><div id="expertsTable"></div></div>
+      </section>
+
+      <section class="panel" id="offers">
+        <h1>Homepage offers</h1>
+        <p class="sub">Add 3 or more offers — all active ones appear on the homepage. Leave Image URL empty to use the badge only.</p>
+        <div class="card">
+          <form id="offerForm">
+            <input type="hidden" name="id">
+            <label>Title</label>
+            <input name="title" required placeholder="e.g. 20% off first assignment">
+            <label>Badge / short tag</label>
+            <input name="badge" placeholder="e.g. Limited, 20% OFF, New">
+            <label>Image URL</label>
+            <input name="imageUrl" placeholder="https://...">
+            <label>Description</label>
+            <textarea name="description" required placeholder="What students get with this offer"></textarea>
+            <label>Button text</label>
+            <input name="buttonText" placeholder="Claim offer">
+            <label>Button link</label>
+            <input name="link" placeholder="contact.html">
+            <label>Sort order</label>
+            <input name="order" type="number" value="1">
+            <label style="display:flex;gap:8px;align-items:center;font-weight:500">
+              <input name="active" type="checkbox" checked style="width:auto">
+              Show on homepage
+            </label>
+            <div class="row"><button class="btn" type="submit">Save offer</button></div>
+          </form>
+        </div>
+        <div class="card"><div id="offersTable"></div></div>
+      </section>
+
+      <section class="panel" id="assignments">
+        <h1>Assignment status (per student)</h1>
+        <p class="sub">Click a row to see that assignment and only its uploaded files. A deadline within 4 days turns the row red and notifies you and the student.</p>
+        <div class="row" style="margin-top:0">
+          <button class="btn" type="button" id="newAssignmentBtn">Add assignment</button>
+        </div>
+        <div class="card"><div id="assignTable"></div></div>
+      </section>
+
+      <section class="panel" id="chat">
+        <h1>Chat with students</h1>
+        <p class="sub">Open a student thread and reply. Charges are sent from Payment charges and appear only on the student portal.</p>
+        <div class="chat-layout">
+          <div class="chat-list" id="chatList"></div>
+          <div class="chat-thread">
+            <div class="chat-thread-head" id="chatThreadHead">
+              <p class="muted">Select a student.</p>
+            </div>
+            <div class="messages" id="chatMessages"><p class="muted">Select a student.</p></div>
+            <form class="composer" id="chatForm">
+              <label class="attach-btn" title="Attach file">
+                <input type="file" id="chatFile" hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.png,.jpg,.jpeg,.gif,.webp,.mp4,.mov">
+                <span aria-hidden="true">📎</span>
+              </label>
+              <input id="chatInput" placeholder="Message this student..." autocomplete="off">
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ratings">
+        <h1>Student ratings</h1>
+        <p class="sub">Show or hide star ratings on the public website.</p>
+        <div class="card"><div id="ratingsTable"></div></div>
+      </section>
+
+      <section class="panel" id="feedback">
+        <h1>Student feedback</h1>
+        <p class="sub">Written feedback from Student Corner (separate from ratings).</p>
+        <div class="card"><div id="feedbackTable"></div></div>
+      </section>
+
+      <section class="panel" id="payments">
+        <h1>Payment charges</h1>
+        <p class="sub">Send a charge to a student. Incomplete assignment titles load automatically. Charges appear only on the student portal (not in chat).</p>
+        <div class="card">
+          <div class="row" style="margin-top:0">
+            <button class="btn" id="openChargeModal" type="button">Send charges to student</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Charges database</h3>
+          <div id="chargesTable"></div>
+        </div>
+        <div class="card">
+          <h3>Payment methods</h3>
+          <p class="muted">Save multiple bank/QR options, then pick one when sending a charge to a student.</p>
+          <form id="payForm">
+            <input type="hidden" name="id">
+            <label>Method label</label>
+            <input name="label" required placeholder="e.g. UK Bank, Wise, PayPal QR">
+            <label>Bank name</label>
+            <input name="bankName">
+            <label>Account name</label>
+            <input name="accountName">
+            <label>Account number</label>
+            <input name="accountNumber">
+            <label>Extra note / message</label>
+            <textarea name="note" placeholder="Use this reference: ..."></textarea>
+            <label>QR image URL (or upload below)</label>
+            <input name="qrUrl">
+            <label>Upload QR image</label>
+            <input name="qrFile" type="file" accept="image/*">
+            <div class="row">
+              <button class="btn" type="submit">Save payment method</button>
+              <button class="btn secondary" type="button" id="resetPayForm">Clear form</button>
+            </div>
+          </form>
+          <div id="payPreview" class="muted" style="margin-top:12px"></div>
+          <div id="paymentMethodsTable" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="turnitin">
+        <h1>Turnitin checks</h1>
+        <p class="sub">Download the student’s file, check it in Turnitin, then attach the original PDF. The student receives that file as Turnitin produced it.</p>
+        <div id="turnitinAdminList"><div class="card"><p class="muted">No Turnitin checks yet.</p></div></div>
+      </section>
+    </main>
+  </div>
+  <div id="chargeModal" class="modal-back hidden">
+    <div class="modal">
+      <h2>Send a charge</h2>
+      <p class="sub">Choose student, payment method, assignment, purpose, and amount.</p>
+      <form id="sendChargeForm">
+        <input type="hidden" name="id">
+        <label>Student</label>
+        <select name="studentUid" id="chargeStudentSelect" required>
+          <option value="">Select student</option>
+        </select>
+        <label>Payment method to show student</label>
+        <select name="paymentMethodId" id="chargePaymentMethodSelect" required>
+          <option value="">Select payment method</option>
+        </select>
+        <label>Assignment</label>
+        <select name="assignmentId" id="chargeTitleSelect" required>
+          <option value="">Select a student first</option>
+        </select>
+        <p id="chargeTitleHint" class="muted">Assignments for that student appear here, including separate totals for each title.</p>
+        <p id="chargeBalanceHint" class="muted"></p>
+        <label>Total charge for this assignment (£)</label>
+        <input name="totalCharge" type="number" min="0" step="0.01" placeholder="Set or update the assignment total">
+        <label>Purpose of this charge</label>
+        <select name="purpose" id="chargePurpose" required>
+          <option value="advance">Advance payment</option>
+          <option value="remaining">Remaining payment</option>
+          <option value="final">Final payment</option>
+          <option value="revision">Revision</option>
+          <option value="extra">Extra work</option>
+          <option value="other">Other</option>
+        </select>
+        <label>Amount to demand now (£)</label>
+        <input name="amount" type="number" min="0" step="0.01" required placeholder="0.00">
+        <label>Note (optional)</label>
+        <textarea name="note"></textarea>
+        <div class="row">
+          <button class="btn" type="submit">Send charge</button>
+          <button class="btn secondary" id="closeChargeModal" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="mailModal" class="modal-back hidden">
+    <div class="modal">
+      <h2>Email student</h2>
+      <p class="sub">Review assignment details, write a custom message, then open your email app.</p>
+      <div class="card" style="margin:0 0 14px;box-shadow:none">
+        <p><strong>Student:</strong> <span id="mailStudentName">—</span></p>
+        <p><strong>Email:</strong> <span id="mailStudentEmail">—</span></p>
+        <p><strong>Assignment:</strong> <span id="mailAssignmentTitle">—</span></p>
+        <p><strong>Status:</strong> <span id="mailStatus">—</span></p>
+        <p><strong>Progress:</strong> <span id="mailProgress">—</span></p>
+      </div>
+      <form id="mailForm">
+        <input type="hidden" name="assignmentId">
+        <label>Subject</label>
+        <input name="subject" required placeholder="Update on your assignment">
+        <label>Custom message</label>
+        <textarea name="message" rows="6" required placeholder="Write your message to the student..."></textarea>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:500">
+          <input name="includeDetails" type="checkbox" checked style="width:auto">
+          Include name, assignment title, status, and progress in the email body
+        </label>
+        <div class="row">
+          <button class="btn" type="submit">Open email</button>
+          <button class="btn secondary" type="button" id="openGmailBtn">Open in Gmail</button>
+          <button class="btn secondary" type="button" id="closeMailModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="whatsappModal" class="modal-back hidden">
+    <div class="modal">
+      <h2>WhatsApp student</h2>
+      <p class="sub">Uses the WhatsApp number saved on the student’s Account page.</p>
+      <div class="card" style="margin:0 0 14px;box-shadow:none">
+        <p><strong>Student:</strong> <span id="waStudentName">—</span></p>
+        <p><strong>WhatsApp:</strong> <span id="waStudentNumber">—</span></p>
+        <p><strong>Assignment:</strong> <span id="waAssignmentTitle">—</span></p>
+        <p><strong>Status:</strong> <span id="waStatus">—</span></p>
+        <p><strong>Progress:</strong> <span id="waProgress">—</span></p>
+      </div>
+      <form id="whatsappForm">
+        <input type="hidden" name="assignmentId">
+        <label>Custom message</label>
+        <textarea name="message" rows="6" required placeholder="Write your WhatsApp message..."></textarea>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:500">
+          <input name="includeDetails" type="checkbox" checked style="width:auto">
+          Include name, assignment title, status, and progress in the message
+        </label>
+        <div class="row">
+          <button class="btn" type="submit">Open WhatsApp</button>
+          <button class="btn secondary" type="button" id="closeWhatsappModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="assignEditModal" class="modal-back hidden">
+    <div class="modal" style="width:min(640px,100%)">
+      <h2 id="assignEditTitle">Edit assignment</h2>
+      <p class="sub">Students only see their own progress and notes.</p>
+      <form id="assignForm">
+        <input type="hidden" name="id">
+        <label>Student</label>
+        <select name="studentUid" required></select>
+        <label>Assignment title</label>
+        <input name="title" required>
+        <label>Deadline</label>
+        <input name="deadline" type="datetime-local">
+        <label>Status</label>
+            <select name="status" class="status-select status-received">
+          <option>Received</option>
+          <option>In review</option>
+          <option>In progress</option>
+          <option>Waiting on student</option>
+          <option>Completed</option>
+        </select>
+        <label>Progress (%)</label>
+        <input name="progress" type="number" min="0" max="100" value="0">
+        <label>Total charge for this assignment (£)</label>
+        <input name="totalCharge" type="number" min="0" step="0.01" placeholder="e.g. 120.00">
+        <label>Private notes for this student</label>
+        <textarea name="notes" placeholder="Visible only to this student"></textarea>
+        <div class="row">
+          <button class="btn" type="submit">Save status</button>
+          <button class="btn secondary" type="button" id="closeAssignEdit">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="assignDetailModal" class="modal-back hidden">
+    <div class="modal" style="width:min(640px,100%)">
+      <h2>Assignment details</h2>
+      <p class="sub">Click outside or Cancel to close. Use the actions below for this student.</p>
+      <div id="assignDetailBody" class="card" style="margin:0 0 14px;box-shadow:none"></div>
+      <div class="row" id="assignDetailActions"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn secondary" type="button" id="closeAssignDetail">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="authLoading" class="auth-loading">
+    <div class="auth-loading-card">
+      <div class="auth-orb" aria-hidden="true"></div>
+      <div class="auth-rings" aria-hidden="true"><span></span><span></span></div>
+      <p class="auth-loading-title">EDU Mate</p>
+      <p class="auth-loading-sub">Loading your portal…</p>
+      <div class="auth-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

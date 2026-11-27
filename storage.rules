@@ -1,0 +1,63 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null && request.auth.uid != '';
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    function isSuperAdmin() {
+      return isAdmin()
+        && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.superAdmin == true;
+    }
+
+    function underSize() {
+      return request.resource.size > 0
+        && request.resource.size < 25 * 1024 * 1024;
+    }
+
+    match /payments/{fileName} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && underSize();
+      allow delete: if isAdmin();
+    }
+
+    match /experts/{fileName} {
+      allow read: if true;
+      allow create, update: if isSuperAdmin() && underSize();
+      allow delete: if isSuperAdmin();
+    }
+
+    match /chats/{uid}/{fileName} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if (isAdmin() || request.auth.uid == uid) && underSize();
+      allow update, delete: if isAdmin() || request.auth.uid == uid;
+    }
+
+    match /submissions/{uid}/{fileName} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid && underSize();
+      allow update, delete: if isAdmin() || request.auth.uid == uid;
+    }
+
+    match /turnitin/{uid}/files/{fileName} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid && underSize();
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    match /turnitin/{uid}/reports/{fileName} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin() && underSize();
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - EDU Mate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23152a45' width='64' height='64' rx='8'/%3E%3Ctext x='32' y='42' font-size='22' font-family='Georgia' font-weight='700' fill='%23c9a227' text-anchor='middle'%3EEM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/whatsapp.css">
+
+</head>
+<body>
+<header class="site-nav">
+    <a class="site-mark" href="index.html"><span class="mark">EM</span> EDU Mate</a>
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Open menu">
+    <label class="site-menu" for="navToggle">Menu</label>
+    <nav class="site-links">
+        <a href="index.html">Home</a>
+        <a href="whyUs.html">Why us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="login.html">Student portal</a>
+    </nav>
+</header>
+
+    <div class="banner photo contact">
+        <div class="banner-content">
+            <p class="eyebrow">Get in touch</p>
+            <h1>Contact and submissions</h1>
+            <p>Sign in to upload work. Our tutors review the brief and return structured feedback.</p>
+        </div>
+    </div>
+
+    <section class="form-section">
+        <div class="container">
+            <h2 class="section-title">Submit Your Assignment</h2>
+            <p class="section-subtitle">Fill out the form below and our expert tutors will provide detailed feedback to help you improve</p>
+            <div class="form-container">
+                <div id="submitGate" class="notice" style="margin-bottom:16px">
+                  Sign in to upload assignment files. Files are stored securely in Firebase Storage.
+                  <p class="banner-actions" style="margin-top:12px;justify-content:flex-start">
+                    <a href="login.html" class="cta-button">Sign in</a>
+                    <a href="register.html" class="cta-button">Register</a>
+                  </p>
+                </div>
+                <form id="submitForm" class="submit-form hidden">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="submitName">Name</label>
+                      <input id="submitName" name="name" required>
+                    </div>
+                    <div class="field span-2">
+                      <label for="submitTitle">Assignment title</label>
+                      <input id="submitTitle" name="title" required placeholder="e.g. Research essay draft">
+                    </div>
+                    <div class="field">
+                      <label for="submitAssignmentType">Assignment type</label>
+                      <select id="submitAssignmentType" name="assignmentType" required></select>
+                    </div>
+                    <div class="field">
+                      <label for="submitSupportType">Type of academic support</label>
+                      <select id="submitSupportType" name="supportType" required></select>
+                    </div>
+                    <div class="field">
+                      <label for="submitPriority">Priority level</label>
+                      <select id="submitPriority" name="priority" required></select>
+                    </div>
+                    <div class="field">
+                      <label for="submitAcademicLevel">Academic level</label>
+                      <select id="submitAcademicLevel" name="academicLevel" required></select>
+                    </div>
+                    <div class="field">
+                      <label for="submitDeadline">Deadline</label>
+                      <input id="submitDeadline" name="deadline" type="datetime-local" required>
+                    </div>
+                    <div class="field">
+                      <label for="submitPromo">Referral code</label>
+                      <input id="submitPromo" name="promoCode" placeholder="Optional 8-character code" maxlength="8" autocomplete="off">
+                    </div>
+                    <div class="field span-3">
+                      <label for="submitSubject">Subject / course</label>
+                      <input id="submitSubject" name="subject" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="field span-3">
+                      <label for="submitNotes">Notes for tutor</label>
+                      <textarea id="submitNotes" name="notes" rows="3" placeholder="Brief, marking criteria, what feedback you need..."></textarea>
+                    </div>
+                    <div class="field span-3">
+                      <label for="submitFiles">Upload files</label>
+                      <input id="submitFiles" name="files" type="file" multiple required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.png,.jpg,.jpeg,.mp4,.mov">
+                      <p class="muted" style="margin-top:6px">PDF, Word, images, ZIP, and common media files. Max 25 MB per file.</p>
+                    </div>
+                    <div class="field span-3">
+                      <label class="terms-row" for="submitTerms">
+                        <input id="submitTerms" name="terms" type="checkbox" required>
+                        <span>I agree to the <a href="https://drive.google.com/file/d/1GYaMzCkwaVMhUYhOpW9onSkgyotrQY9M/view" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div id="submitError" class="notice error hidden" style="margin-top:12px"></div>
+                  <div id="submitOk" class="notice ok hidden" style="margin-top:12px"></div>
+                  <div id="submitProgress" class="muted hidden" style="margin-top:10px"></div>
+                  <button type="submit" class="cta-button" id="submitBtn" style="margin-top:14px">Submit assignment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Multiple ways to connect with our team of expert tutors</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">👨‍🏫</div>
+                    <h3>Join Us as a Tutor/ Email Support</h3>
+                    <p>Are you passionate about helping students succeed? Join our team of expert tutors!</p>
+                    <p>Simply send your application to:</p>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Response Time:</strong></p>
+                        <p>📅 Working Days: 4-5 hours</p>
+                        <p>🎯 Weekends: 1-2 days</p>
+                        <p>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=platformedumate@gmail.com&su=Tutor%20Application%20-%20Assignment%20Helper&body=Hello%2C%0A%0AI%20am%20interested%20in%20joining%20your%20platform%20as%20a%20tutor.%0A%0APlease%20let%20me%20know%20the%20next%20steps.%0A%0AThank%20you." target="_blank" rel="noopener" class="cta-button" aria-label="Compose in Gmail">Compose in Gmail</a>
+                        </p>
+                        <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 0.9rem; color: #666;"><strong>⚠️ Note:</strong> if this mail doesnot work directly on Mobile Phone by clicking button. Manually use mail :<strong> platformedumate@gmail.com</strong></p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 127.14 127.14' width='60' height='60' style='margin-bottom: 20px;'><defs><style>.discord-logo{fill:%235865F2;}</style></defs><path class='discord-logo' d='M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0A105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36a77.7,77.7,0,0,0,6.89-11.18A68.42,68.42,0,0,1,28,85.31a77.53,77.53,0,0,0,6.6-5.07c16.6,12.49,38.54,20.83,59.86,20.83s43.26-8.34,59.86-20.83a77.52,77.52,0,0,0,6.59,5.07,68.36,68.36,0,0,1-11.59,5.86,76.7,76.7,0,0,0,6.89,11.18A105.75,105.75,0,0,0,126.6,80.21h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60.55,31,53.88s5-11.75,11.45-11.75S54,47.16,53.89,53.88,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60.55,73.25,53.88s5-11.75,11.44-11.75S96.23,47.16,96.12,53.88,91.08,65.69,84.69,65.69Z'/></svg>" alt="Discord Logo" class="contact-icon">
+                    <h3>Discord Student Support</h3>
+                    <p>Connect with our team in real-time for instant assistance and feedback!</p>
+                    <p>Join our Discord community where students and tutors collaborate together.</p>
+                    <div class="highlight-box">
+                        <p><strong>Discord Link:</strong></p>
+                        <p><a href="https://discord.com/users/1446087211689836597" target="_blank" rel="noopener" class="cta-button">Join Admin Discord</a></p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Get real-time connection with our support team and fellow students</p>
+                        <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #666;"><strong>⚠️ Note:</strong> You may need to friend-request or join our server to send a DM.</p>
+                        
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 169.06 169.06' width='60' height='60' style='margin-bottom: 20px;'><defs><style>.instagram-gradient{fill:url(%23instagram-gradient);}</style><linearGradient id='instagram-gradient' x1='5.74' y1='163.31' x2='163.31' y2='5.74'><stop offset='0' stop-color='%23f9ce34'/><stop offset='10.67%' stop-color='%23ee2a7b'/><stop offset='65.33%' stop-color='%236228d7'/></linearGradient></defs><circle class='instagram-gradient' cx='84.53' cy='84.53' r='82.53'/><path fill='white' d='M84.53,55.54a28.99,28.99,0,1,0,28.99,28.99A29,29,0,0,0,84.53,55.54Zm0,47.85a18.86,18.86,0,1,1,18.86-18.86A18.87,18.87,0,0,1,84.53,103.39ZM125.17,53.07a6.77,6.77,0,1,1,6.77-6.77A6.77,6.77,0,0,1,125.17,53.07Z'/><path fill='white' d='M102,32.33H67.06a34.73,34.73,0,0,0-34.73,34.73v34.94A34.73,34.73,0,0,0,67.06,136.73H102A34.73,34.73,0,0,0,136.73,102V67.06A34.73,34.73,0,0,0,102,32.33Zm22.4,69.68a22.4,22.4,0,0,1-22.4,22.4H67.06a22.4,22.4,0,0,1-22.4-22.4V67.06a22.4,22.4,0,0,1,22.4-22.4H102a22.4,22.4,0,0,1,22.4,22.4Z'/></svg>" alt="Instagram Logo" class="contact-icon">
+                    <h3>Instagram</h3>
+                    <p>Follow us on Instagram for daily tips, updates, and student success stories!</p>
+                    <p>Connect with our community and stay updated with the latest content.</p>
+                    <div class="highlight-box"> 
+                        <p><strong>Instagram Handle:</strong></p>
+                        <p><a href="https://www.instagram.com/assignmenttutoredumate/" target="_blank" rel="noopener" class="cta-button">Visit Instagram</a></p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Follow for exclusive tips, motivation, and academic insights</p>
+                        <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #666;"><strong>⚠️ Note:</strong> Kindly avoid sharing personal or university login details.</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 175.22 175.22' width='60' height='60' style='margin-bottom: 20px;'><defs><style>.whatsapp-bg{fill:%2325D366;}.whatsapp-fg{fill:%23FFFFFF;}</style></defs><circle class='whatsapp-bg' cx='87.61' cy='87.61' r='87.61'/><path class='whatsapp-fg' d='M87.61,22.23a65.38,65.38,0,0,0-55.5,99.29L22.23,153l32.23-9.65a65.37,65.37,0,1,0,33.15-121.1Zm38.31,93.32c-1.58,4.45-7.85,8.16-12.26,9.21-2.95.7-6.8,1.26-19.82-4.26-16.65-7.06-27.41-24-28.24-25.11s-6.44-8.58-6.44-16.36,4.08-11.61,5.52-13.19,3.15-1.8,4.26-1.8,2.21,0,3.19,0,2.32-.35,3.62,2.77,4.59,11.19,5,12a2.25,2.25,0,0,1,.1,2.11c-.34.69-1.16,1.84-2,2.92s-1.74,2-2.49,2.69-1.52,1.5-.73,2.95a43.23,43.23,0,0,0,7.85,9.75,35.66,35.66,0,0,0,11.35,7c1.45.72,2.31.61,3.16-.37s3.65-4.26,4.63-5.73,1.95-.61,3.29,0,8.45,4,9.9,4.73,2.42,1.08,2.77,1.69S127.5,111.1,125.92,115.55Z'/></svg>" alt="WhatsApp Logo" class="contact-icon">
+                    <h3>WhatsApp Support</h3>
+                    <p>Get instant support through WhatsApp! Message us directly for quick assistance with your assignments.</p>
+                    <p>Fast, convenient, and secure communication.</p>
+                    <div class="highlight-box">
+                        <p><strong>Chat on WhatsApp:</strong></p>
+                        <div class="dropdown">
+                            <button class="cta-button">Chat on WhatsApp</button>
+                            <div class="dropdown-content">
+                                <a href="https://wa.me/9779862721955?text=Hello%2C%20I%20need%20help%20with%20my%20assignment" target="_blank" rel="noopener">Chat with Admin</a>
+                                <a href="https://wa.me/447407145567?text=Hello%2C%20I%20need%20help%20with%20my%20assignment" target="_blank" rel="noopener">Chat with Co-Admin</a>
+                            </div>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Available during working hours for instant responses</p>
+                        <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #666;"><strong>⚠️ Note:</strong> Please be patient during peak hours. We respond to all messages in order.</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' width='60' height='60' style='margin-bottom: 20px;'><defs><style>.facebook-bg{fill:%231877F2;}.facebook-fg{fill:%23FFFFFF;}</style></defs><circle class='facebook-bg' cx='512' cy='512' r='512'/><path class='facebook-fg' d='M628.88,518.4h-89.6V844.8H430.08V518.4H361.6V420.48h68.48V360.32c0-56.69,27.06-145.28,145.28-145.28l106.67,0.45V310.4H622.72c-7.53,0-18.24,3.77-18.24,19.84v90.24h78.08Z'/></svg>" alt="Facebook Logo" class="contact-icon">
+                    <h3>Facebook Page</h3>
+                    <p>Like and follow our Facebook page for updates, tips, and community discussions!</p>
+                    <p>Join our growing community of students. We will make our page soon.</p>
+                    <div class="highlight-box">
+                        <p><strong>Facebook Page:</strong></p>
+                        <p><a href="https://www.facebook.com/profile.php?id=61571769486286" target="_blank" rel="noopener" class="cta-button">Visit Facebook</a></p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Stay connected with updates, tips, and success stories</p>
+                        <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #666;"><strong>💡 Tip:</strong> Send us a message on Facebook for inquiries and support!</p>
+                    </div>
+                </div>
+
+                
+            </div>
+            
+
+            </div>
+        </div>
+    </section>
+
+    <section class="hours-section">
+        <div class="container">
+            <h2 class="section-title">Working Hours</h2>
+            <p class="section-subtitle">Our tutors are available to provide feedback throughout the week</p>
+            <p class="section-subtitle">The Time below is UK time. Please relook according to your time and location</p>
+            <div class="hours-grid">
+                <div class="day-card">
+                    <div class="day-name">Monday</div>
+                    <div class="day-hours">8:00 AM - 11:00 PM</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Tuesday</div>
+                    <div class="day-hours">8:00 AM - 11:00 PM</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Wednesday</div>
+                    <div class="day-hours">8:00 AM - 11:00 PM</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Thursday</div>
+                    <div class="day-hours">8:00 AM - 11:00 PM</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Friday</div>
+                    <div class="day-hours">8:00 AM - 11:00 PM</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Saturday</div>
+                    <div class="day-hours">10:00 AM - 6:00 PM</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Sunday</div>
+                    <div class="day-hours">10:00 AM - 6:00 PM</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="copyright">
+                © 2025 Assignment Helper. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script type="module" src="js/submit.js"></script>
+    <script src="js/whatsapp.js"></script>
+</body>
+</html>

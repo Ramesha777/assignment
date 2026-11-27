@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDU Mate Tutor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script type="module" src="js/public.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23152a45' width='64' height='64' rx='8'/%3E%3Ctext x='32' y='42' font-size='22' font-family='Georgia' font-weight='700' fill='%23c9a227' text-anchor='middle'%3EEM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/whatsapp.css">
+
+</head>
+<body>
+<header class="site-nav">
+    <a class="site-mark" href="index.html"><span class="mark">EM</span> EDU Mate</a>
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Open menu">
+    <label class="site-menu" for="navToggle">Menu</label>
+    <nav class="site-links">
+        <a href="index.html">Home</a>
+        <a href="whyUs.html">Why us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="login.html">Student portal</a>
+    </nav>
+</header>
+
+    <div class="banner home">
+        <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="images/hero-library.jpg" aria-hidden="true">
+            <source src="videos/banner-library.mp4" type="video/mp4">
+        </video>
+        <div class="banner-content">
+            <p class="eyebrow">Academic tutoring &amp; feedback</p>
+            <h1>Clear, ethical support for your coursework</h1>
+            <p>EDU Mate tutors help you understand the brief, strengthen your draft, and submit with confidence.</p>
+            <div class="banner-actions">
+                <a href="#services" class="cta-button">Explore services</a>
+                <a href="contact.html" class="cta-button ghost">Submit an assignment</a>
+                <a href="login.html" class="cta-button ghost">Student portal</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="offers-section" id="offers">
+        <div class="container">
+            <h2 class="section-title">Current Offers</h2>
+            <div id="dynamic-offers">
+                <p class="section-subtitle">Check back soon for student offers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-row">
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>Privacy Affordable and Secure</h3>
+                    <p>Your data is protected with industry-standard encryption. We offer competitive pricing with complete confidentiality for all students.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>24/7 Support and Fast Delivery</h3>
+                    <p>Our tutors are available round the clock to assist you. Get expert feedback quickly, no matter your timezone or deadline.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✍️</div>
+                    <h3>Expert Feedback</h3>
+                    <p>Receive detailed, constructive feedback from experienced tutors who help you understand concepts and improve your academic performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Our Global Impact</h2>
+            <p class="stats-subtitle">Feedback provided across the globe in the last 5 years</p>
+            <div class="stats-row" id="dynamic-stats">
+                <div class="stat-card">
+                    <img src="https://flagcdn.com/w160/us.png" alt="USA Flag" class="country-flag" style="width: 100px; height: auto;">
+                    <h3>United States</h3>
+                    <div class="stat-number" data-count="742">0</div>
+                    <p>Assignments Reviewed</p>
+                </div>
+                <div class="stat-card">
+                    <img src="https://flagcdn.com/w160/gb.png" alt="UK Flag" class="country-flag" style="width: 100px; height: auto;">
+                    <h3>United Kingdom</h3>
+                    <div class="stat-number" data-count="568">0</div>
+                    <p>Assignments Reviewed</p>
+                </div>
+                <div class="stat-card">
+                    <img src="https://flagcdn.com/w160/ca.png" alt="Canada Flag" class="country-flag" style="width: 100px; height: auto;">
+                    <h3>Canada</h3>
+                    <div class="stat-number" data-count="651">0</div>
+                    <p>Assignments Reviewed</p>
+                </div>
+                <div class="stat-card">
+                    <img src="https://flagcdn.com/w160/au.png" alt="Australia Flag" class="country-flag" style="width: 100px; height: auto;">
+                    <h3>Australia</h3>
+                    <div class="stat-number" data-count="487">0</div>
+                    <p>Assignments Reviewed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="analytics-section">
+        <div class="container">
+            <h2 class="section-title">Student Success Analytics</h2>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Overall Success Rate</h3>
+                    <canvas id="pieChart"></canvas>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #1c3554;"></span>
+                            <span>Successful assignment: 85.45%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #b8923a;"></span>
+                            <span>Failure: 14.55%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Student Performance Trends (2020-2024)</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="details-row">
+                <div class="detail-card">
+                    <h4>⚡ Fast Turnaround</h4>
+                    <p>We understand deadlines matter. Our tutors work efficiently to provide detailed feedback on time, helping you meet your submission dates.</p>
+                </div>
+                <div class="detail-card">
+                    <h4>🎓 Expert Tutors</h4>
+                    <p>Our team consists of qualified tutors with advanced degrees who specialize in various academic fields and provide constructive guidance.</p>
+                </div>
+                <div class="detail-card">
+                    <h4>💯 Quality Feedback</h4>
+                    <p>We provide comprehensive feedback with actionable suggestions. Your learning and academic improvement are our top priorities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section" id="ratings">
+        <div class="container">
+            <h2 class="section-title">Student Ratings</h2>
+            <div id="dynamic-ratings">
+                <p class="section-subtitle">Signed-in students can leave a rating from Student Corner in the portal.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="disclaimer">
+                <h3>⚠️ Disclaimer</h3>
+                <p>
+                    Academic Helper provides educational tutoring and feedback services only. Our tutors offer guidance, constructive feedback, and learning support to help students understand academic concepts better. All feedback and materials provided are intended for reference and learning purposes only. Students are responsible for using our services ethically and in accordance with their institution's academic integrity policies. We do not condone plagiarism or academic dishonesty in any form.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    © 2025 Assignment Helper. All rights reserved.
+                </p>
+             </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animated counter for statistics
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for triggering animations (improved for mobile) with fallback
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            const observeOptions = { threshold: 0.2, rootMargin: '0px 0px -10% 0px' };
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const counters = entry.target.querySelectorAll('.stat-number');
+                            counters.forEach(counter => {
+                                if (counter.textContent.trim() === '0') {
+                                    animateCounter(counter);
+                                }
+                            });
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, observeOptions);
+
+                observer.observe(statsSection);
+            } else {
+                // Fallback for browsers without IntersectionObserver: animate immediately
+                const counters = statsSection.querySelectorAll('.stat-number');
+                counters.forEach(counter => {
+                    if (counter.textContent.trim() === '0') animateCounter(counter);
+                });
+            }
+        }
+
+        // Create Pie Chart
+        const pieCtx = document.getElementById('pieChart');
+        if (pieCtx) {
+            new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Successful assignment', 'Failure'],
+                    datasets: [{
+                        data: [85.45, 14.55],
+                        backgroundColor: [
+                            '#1c3554',
+                            '#b8923a'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        // Create Line Chart
+        const lineCtx = document.getElementById('lineChart');
+        if (lineCtx) {
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Successful assignment (%)',
+                        data: [85.5, 87.2, 89.1, 87.5, 85.45],
+                        borderColor: '#1c3554',
+                        backgroundColor: 'rgba(28, 53, 84, 0.12)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        pointBackgroundColor: '#1c3554',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    },
+                    {
+                        label: 'Failure (%)',
+                        data: [14.5, 12.8, 10.9, 12.5, 14.55],
+                        borderColor: '#b8923a',
+                        backgroundColor: 'rgba(184, 146, 58, 0.12)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        pointBackgroundColor: '#b8923a',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: { size: 13 },
+                                color: '#333',
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                },
+                                font: { size: 12 }
+                            },
+                            grid: {
+                                color: 'rgba(28, 53, 84, 0.12)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 12 }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="js/whatsapp.js"></script>
+</body>
+</html>

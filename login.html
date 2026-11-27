@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - EDU Mate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23152a45' width='64' height='64' rx='8'/%3E%3Ctext x='32' y='42' font-size='22' font-family='Georgia' font-weight='700' fill='%23c9a227' text-anchor='middle'%3EEM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/whatsapp.css">
+</head>
+<body data-auth-page="login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <p class="muted brand-kicker">EDU Mate Tutor</p>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in with email and password or Google. Admins open the admin dashboard automatically.</p>
+      <div class="auth-toggle" role="tablist" aria-label="Account">
+        <a class="active" href="login.html" aria-current="page">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div id="configNotice" class="notice hidden">
+        Firebase keys are not set yet. Open <code>js/firebase-config.js</code>.
+      </div>
+      <div id="authError" class="notice error hidden"></div>
+      <div id="authOk" class="notice ok hidden"></div>
+      <form id="emailForm">
+        <label>Email</label>
+        <input name="email" type="email" required placeholder="you@gmail.com" autocomplete="email">
+        <label>Password</label>
+        <input name="password" type="password" required minlength="6" placeholder="Your password" autocomplete="current-password">
+        <div class="row">
+          <button class="btn" type="submit">Log in</button>
+        </div>
+      </form>
+      <p class="muted" style="margin:16px 0">or</p>
+      <button class="google-btn" id="googleBtn" type="button">Continue with Google</button>
+      <p style="margin-top:18px"><a href="index.html">Back to website</a></p>
+    </div>
+  </div>
+  <div id="authLoading" class="auth-loading hidden" hidden>
+    <div class="auth-loading-card">
+      <div class="auth-orb" aria-hidden="true"></div>
+      <div class="auth-rings" aria-hidden="true"><span></span><span></span></div>
+      <p class="auth-loading-title">EDU Mate</p>
+      <p class="auth-loading-sub" id="authLoadingText">Signing you in…</p>
+      <div class="auth-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <script type="module" src="js/auth-pages.js"></script>
+  <script src="js/whatsapp.js"></script>
+</body>
+</html>

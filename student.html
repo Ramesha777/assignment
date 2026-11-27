@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - EDU Mate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23152a45' width='64' height='64' rx='8'/%3E%3Ctext x='32' y='42' font-size='22' font-family='Georgia' font-weight='700' fill='%23c9a227' text-anchor='middle'%3EEM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/whatsapp.css">
+</head>
+<body>
+  <header class="portal-top">
+    <div class="portal-top-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="portalNav">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="portal-brand">EDU Mate Student</div>
+    </div>
+    <div class="portal-user">
+      <img id="avatar" alt="">
+      <span id="who"></span>
+      <div class="notify-wrap">
+        <button type="button" class="notify-bell" id="notifyBell" aria-label="Notifications">
+          <span aria-hidden="true">🔔</span>
+          <span class="nav-badge" id="notifyBadge" hidden></span>
+        </button>
+        <div class="notify-panel hidden" id="notifyPanel">
+          <h4>Notifications</h4>
+          <div id="notifyList"></div>
+        </div>
+      </div>
+      <a class="btn ghost" href="index.html">Website</a>
+      <button class="btn ghost" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+  <div class="layout">
+    <nav class="side" id="portalNav">
+      <button type="button" data-tab="dashboard" class="active"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Dashboard</span></span></button>
+      <button type="button" data-tab="submit"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 20h16"></path></svg><span>Submit files</span></span></button>
+      <button type="button" data-tab="turnitin"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v6h6"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg><span>Turnitin check</span></span></button>
+      <button type="button" data-tab="progress"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M9 4V3h6v1"></path><path d="M9 10h6"></path><path d="M9 14h4"></path></svg><span>My assignments</span></span></button>
+      <button type="button" data-tab="chat" id="chatTabBtn"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3V7a1 1 0 0 1 1-1z"></path></svg><span>Chat with admin</span></span><span class="nav-badge" id="chatBadge" hidden></span></button>
+      <button type="button" data-tab="corner"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.2 4.6 5 .7-3.6 3.5.9 5.1L12 15.2 7.5 17.4l.9-5.1L4.8 8.8l5-.7L12 3.5z"></path></svg><span>Student Corner</span></span></button>
+      <button type="button" data-tab="pay"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg><span>My charges</span></span></button>
+      <button type="button" data-tab="account"><span class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 19.2a6.5 6.5 0 0 1 13 0"></path></svg><span>Account</span></span></button>
+    </nav>
+    <main class="main">
+      <section class="panel active" id="dashboard">
+        <h1>Your dashboard</h1>
+        <p class="sub">Totals from your assignments and charges. Only you can see this.</p>
+        <div class="dash-grid">
+          <button type="button" class="dash-card" data-tab="pay">
+            <div class="label">Charges due</div>
+            <div class="value" id="dashDue">£0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="pay">
+            <div class="label">Total paid</div>
+            <div class="value" id="dashPaid">£0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="pay">
+            <div class="label">Revisions</div>
+            <div class="value" id="dashRev">0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="progress">
+            <div class="label">Assignments done</div>
+            <div class="value" id="dashDone">0</div>
+          </button>
+        </div>
+        <div class="dash-grid">
+          <button type="button" class="dash-card" data-tab="progress">
+            <div class="label">Assignments in progress</div>
+            <div class="value" id="dashProgress">0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="pay">
+            <div class="label">Revision charges due</div>
+            <div class="value" id="dashRevDue">£0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="pay">
+            <div class="label">Total charges</div>
+            <div class="value" id="dashAll">£0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="progress">
+            <div class="label">All assignments</div>
+            <div class="value" id="dashAssign">0</div>
+          </button>
+        </div>
+        <div class="dash-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <button type="button" class="dash-card" data-tab="corner">
+            <div class="label">Total referrals</div>
+            <div class="value" id="dashReferrals">0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="turnitin">
+            <div class="label">Turnitin checks waiting</div>
+            <div class="value" id="dashTurnitinWait">0</div>
+          </button>
+          <button type="button" class="dash-card" data-tab="turnitin">
+            <div class="label">Turnitin reports ready</div>
+            <div class="value" id="dashTurnitinReady">0</div>
+          </button>
+        </div>
+      </section>
+      <section class="panel" id="submit">
+        <h1>Submit assignment files</h1>
+        <p class="sub">Upload files to Firebase Storage. Admins can open them from Student status.</p>
+        <div class="card">
+          <form id="portalSubmitForm" class="submit-form">
+            <div class="form-grid">
+              <div class="field">
+                <label>Name</label>
+                <input name="name" id="portalSubmitName" required>
+              </div>
+              <div class="field span-2">
+                <label>Assignment title</label>
+                <input name="title" required placeholder="e.g. Research essay draft">
+              </div>
+              <div class="field">
+                <label>Assignment type</label>
+                <select name="assignmentType" id="portalAssignmentType" required></select>
+              </div>
+              <div class="field">
+                <label>Type of academic support</label>
+                <select name="supportType" id="portalSupportType" required></select>
+              </div>
+              <div class="field">
+                <label>Priority level</label>
+                <select name="priority" id="portalPriority" required></select>
+              </div>
+              <div class="field">
+                <label>Academic level</label>
+                <select name="academicLevel" id="portalAcademicLevel" required></select>
+              </div>
+              <div class="field">
+                <label>Deadline</label>
+                <input name="deadline" type="datetime-local" required>
+              </div>
+              <div class="field">
+                <label>Referral code</label>
+                <input name="promoCode" placeholder="Optional 8-character code" maxlength="8" autocomplete="off">
+              </div>
+              <div class="field span-3">
+                <label>Subject / course</label>
+                <input name="subject" placeholder="e.g. Computer Science">
+              </div>
+              <div class="field span-3">
+                <label>Notes for tutor</label>
+                <textarea name="notes" placeholder="Brief, marking criteria, what feedback you need..."></textarea>
+              </div>
+              <div class="field span-3">
+                <label>Files</label>
+                <input name="files" type="file" multiple required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.png,.jpg,.jpeg,.mp4,.mov">
+                <p class="muted" style="margin-top:6px">Max 25 MB per file.</p>
+              </div>
+              <div class="field span-3">
+                <label class="terms-row">
+                  <input name="terms" type="checkbox" required>
+                  <span>I agree to the <a href="https://drive.google.com/file/d/1GYaMzCkwaVMhUYhOpW9onSkgyotrQY9M/view" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+                </label>
+              </div>
+            </div>
+            <div id="portalSubmitError" class="notice error hidden"></div>
+            <div id="portalSubmitOk" class="notice ok hidden"></div>
+            <div id="portalSubmitProgress" class="muted hidden"></div>
+            <div class="row">
+              <button class="btn" type="submit">Upload</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Your uploads</h3>
+          <p class="muted">After uploading, notify admin from here. Name, title, and deadline are filled from that submission.</p>
+          <div id="mySubmissions"></div>
+        </div>
+      </section>
+      <section class="panel" id="turnitin">
+        <h1>Turnitin check</h1>
+        <p class="sub">Upload one PDF or Word file. An admin checks it in Turnitin and attaches the original report PDF here. That file is returned as Turnitin produced it.</p>
+        <div class="card">
+          <form id="turnitinForm" class="submit-form">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="turnitinTitle">Assignment title</label>
+                <input id="turnitinTitle" name="title" required placeholder="e.g. Agile reflection draft">
+              </div>
+              <div class="field span-3">
+                <label for="turnitinType">Report to request</label>
+                <select id="turnitinType" name="checkType" required></select>
+              </div>
+              <div class="field span-3">
+                <label for="turnitinNotes">Note for admin</label>
+                <textarea id="turnitinNotes" name="notes" placeholder="Which report you need, or anything the admin should know"></textarea>
+              </div>
+              <div class="field span-3">
+                <label for="turnitinFile">PDF or Word file</label>
+                <input id="turnitinFile" name="file" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                <p class="muted" style="margin-top:6px">One file, PDF, DOC, or DOCX. Max 25 MB.</p>
+              </div>
+              <div class="field span-3">
+                <label class="terms-row">
+                  <input name="confirm" type="checkbox" required>
+                  <span>I understand an admin will check this file in Turnitin and send me the original report PDF.</span>
+                </label>
+              </div>
+            </div>
+            <div id="turnitinError" class="notice error hidden"></div>
+            <div id="turnitinOk" class="notice ok hidden"></div>
+            <div id="turnitinProgress" class="muted hidden"></div>
+            <div class="row">
+              <button class="btn" type="submit">Request check</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Your checks</h3>
+          <p class="muted">When a report is ready, download the PDF from the list below.</p>
+          <div id="turnitinList"></div>
+        </div>
+      </section>
+      <section class="panel" id="progress">
+        <h1>Assignment progress</h1>
+        <p class="sub">Status, deadline, and notes from the admin, visible only on your account. A deadline within 4 days is shown in red.</p>
+        <div id="assignCards"></div>
+      </section>
+      <section class="panel" id="chat">
+        <h1>Message the admin</h1>
+        <p class="sub">Your messages appear on the right. Admin replies appear on the left. Charges and QR details stay under My charges.</p>
+        <div class="chat-thread">
+          <div class="messages" id="chatMessages"></div>
+          <form class="composer" id="chatForm">
+            <label class="attach-btn" title="Attach file">
+              <input type="file" id="chatFile" hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.png,.jpg,.jpeg,.gif,.webp,.mp4,.mov">
+              <span aria-hidden="true">📎</span>
+            </label>
+            <input id="chatInput" placeholder="Type a message..." autocomplete="off">
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel" id="corner">
+        <h1>Student Corner</h1>
+        <p class="sub">Rate the platform, send feedback to the team, and share your referral code.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Rate the website</h3>
+            <p class="muted">You can submit a star rating after at least one assignment is marked completed.</p>
+            <p id="rateLocked" class="notice hidden">Rating unlocks when an admin marks at least one of your assignments as completed.</p>
+            <form id="rateForm" style="margin-top:10px">
+              <label>Stars</label>
+              <div class="stars" id="starRow">
+                <button type="button" data-star="1">☆</button>
+                <button type="button" data-star="2">☆</button>
+                <button type="button" data-star="3">☆</button>
+                <button type="button" data-star="4">☆</button>
+                <button type="button" data-star="5">☆</button>
+              </div>
+              <input type="hidden" name="stars" value="0">
+              <label for="ratingComment">Short comment (optional)</label>
+              <textarea id="ratingComment" name="comment" rows="3" maxlength="500" placeholder="Optional note with your rating"></textarea>
+              <label class="terms-row" style="margin-top:12px;font-weight:500">
+                <input name="visible" type="checkbox" checked style="width:auto;margin-top:3px">
+                <span>Show my rating on the public website</span>
+              </label>
+              <div class="row">
+                <button class="btn" type="submit">Submit rating</button>
+              </div>
+            </form>
+            <p id="rateStatus" class="muted" style="margin-top:10px"></p>
+            <div id="myRatingPreview" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+              <h4 style="margin-bottom:6px">Your saved rating</h4>
+              <div id="myRatingBody" class="muted"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Share feedback</h3>
+            <p class="muted">Tell the team what to improve. Feedback goes to admins (separate from ratings).</p>
+            <form id="feedbackForm" style="margin-top:10px">
+              <label for="feedbackSubject">Subject</label>
+              <input id="feedbackSubject" name="subject" placeholder="e.g. Portal idea" maxlength="120">
+              <label for="feedbackMessage">Your feedback</label>
+              <textarea id="feedbackMessage" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Share suggestions, issues, or compliments (at least 10 characters)"></textarea>
+              <div class="row">
+                <button class="btn" type="submit">Send feedback</button>
+              </div>
+            </form>
+            <p id="feedbackStatus" class="muted" style="margin-top:10px"></p>
+            <div id="myFeedbackList" style="margin-top:14px"></div>
+          </div>
+
+          <div class="card">
+            <h3>Your referral code</h3>
+            <p class="muted">Generate an 8-character code and share it. When another student submits an assignment with your code, your referral total increases once for that student.</p>
+            <div id="referralCodeDisplay" class="stat-mini" style="letter-spacing:0.12em;margin:12px 0">—</div>
+            <div class="row">
+              <button class="btn" id="getReferralBtn" type="button">Get code</button>
+              <button class="btn secondary hidden" id="copyReferralBtn" type="button">Copy</button>
+            </div>
+            <p id="referralStatus" class="muted" style="margin-top:10px"></p>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="pay">
+        <h1>My charges</h1>
+        <p class="sub">Each assignment is its own row. Open a title to see that assignment’s charges and payment details. Different assignments can have different payment methods.</p>
+        <div id="chargeCards"></div>
+      </section>
+      <section class="panel" id="account">
+        <h1>Account</h1>
+        <p class="sub">View and update your details, change password, or delete your account.</p>
+
+        <div class="card">
+          <h3>Account details</h3>
+          <p class="muted">Create or update your profile. Clear removes phone or WhatsApp only.</p>
+          <form id="profileForm" class="submit-form" style="margin-top:12px">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="profileName">Name</label>
+                <input id="profileName" name="name" required placeholder="Your name">
+              </div>
+              <div class="field span-2">
+                <label for="profileEmail">Email</label>
+                <input id="profileEmail" name="email" type="email" required placeholder="you@email.com">
+                <p class="muted" id="profileEmailHint" style="margin-top:6px"></p>
+              </div>
+              <div class="field">
+                <label for="profilePhone">Phone number</label>
+                <input id="profilePhone" name="phone" type="tel" placeholder="e.g. +44…">
+              </div>
+              <div class="field">
+                <label for="profileWhatsapp">WhatsApp number</label>
+                <input id="profileWhatsapp" name="whatsapp" type="tel" placeholder="e.g. +44…">
+              </div>
+              <div class="field span-3 hidden" id="profileEmailPasswordWrap">
+                <label for="profileEmailPassword">Current password (required only when changing email)</label>
+                <input id="profileEmailPassword" name="emailPassword" type="password" autocomplete="current-password" placeholder="Current password">
+              </div>
+            </div>
+            <div id="profileError" class="notice error hidden"></div>
+            <div id="profileOk" class="notice ok hidden"></div>
+            <div class="row">
+              <button class="btn" type="submit" id="profileSaveBtn">Save details</button>
+              <button class="btn secondary" type="button" id="clearPhoneBtn">Clear phone</button>
+              <button class="btn secondary" type="button" id="clearWhatsappBtn">Clear WhatsApp</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card hidden" id="changePasswordCard">
+            <h3>Change password</h3>
+            <p class="muted">Only for email and password accounts.</p>
+            <button class="btn secondary" type="button" id="togglePasswordFormBtn" style="margin-top:8px">Change password</button>
+            <form id="changePasswordForm" class="hidden" style="margin-top:12px">
+              <label for="currentPassword">Current password</label>
+              <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required placeholder="Current password">
+              <label for="newPassword">New password</label>
+              <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters">
+              <label for="confirmNewPassword">Confirm new password</label>
+              <input id="confirmNewPassword" name="confirmNewPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Repeat new password">
+              <div id="changePasswordError" class="notice error hidden"></div>
+              <div id="changePasswordOk" class="notice ok hidden"></div>
+              <div class="row">
+                <button class="btn" type="submit" id="changePasswordBtn">Update password</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Delete account</h3>
+            <p class="muted">Permanently removes your login, uploads, chat, feedback, and referral code. You must type a random confirmation code.</p>
+            <div id="deleteAccountError" class="notice error hidden" style="margin-top:12px"></div>
+            <div id="deleteAccountProgress" class="muted hidden" style="margin-top:8px"></div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn danger" type="button" id="openDeleteAccountBtn">Delete account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="deleteAccountModal" class="modal-back hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal">
+      <h3 id="deleteModalTitle">Confirm account deletion</h3>
+      <p class="muted" style="margin:8px 0 12px">Type the exact code below to continue. This cannot be undone.</p>
+      <p class="muted" style="margin-bottom:6px">Confirmation code</p>
+      <div id="deleteChallengeCode" class="stat-mini" style="letter-spacing:0.14em;margin:0 0 12px;user-select:all"></div>
+      <label for="deleteChallengeInput">Type the code here</label>
+      <textarea id="deleteChallengeInput" rows="3" autocomplete="off" placeholder="Type the code exactly" style="min-height:72px;resize:vertical"></textarea>
+      <div id="deleteModalError" class="notice error hidden"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn danger" type="button" id="confirmDeleteAccountBtn">Delete permanently</button>
+        <button class="btn secondary" type="button" id="cancelDeleteAccountBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="authLoading" class="auth-loading">
+    <div class="auth-loading-card">
+      <div class="auth-orb" aria-hidden="true"></div>
+      <div class="auth-rings" aria-hidden="true"><span></span><span></span></div>
+      <p class="auth-loading-title">EDU Mate</p>
+      <p class="auth-loading-sub">Loading your portal…</p>
+      <div class="auth-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <script type="module" src="js/student.js"></script>
+  <script src="js/whatsapp.js"></script>
+</body>
+</html>
