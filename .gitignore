@@ -1,0 +1,27 @@
+# Firebase rules
+firestore.rules
+storage.rules
+database.rules.json
+firestore.indexes.json
+
+# Firebase project files
+firebase.json
+.firebaserc
+.firebase/
+
+# Web app config
+js/firebase-config.js
+
+# Local notes and drafts
+FIREBASE_SETUP.md
+Nepali version.docx
+A clean, modern Inst.png
+
+# Dependencies and secrets
+node_modules/
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
